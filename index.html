@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبض | صحتك تبدأ من هنا</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:#fff;color:#111}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;box-shadow:0 1px 10px rgba(0,0,0,.06);position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-weight:900;font-size:22px}
+.logo span{color:#f97316}
+nav{display:flex;gap:16px;font-size:14px}
+nav a{color:#333;text-decoration:none}
+.btn{background:#f97316;color:#fff;border:none;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer}
+.btn-outline{background:#fff;color:#111;border:1px solid #ddd;padding:12px 22px;border-radius:999px;font-weight:700;cursor:pointer}
+.hero{padding:50px 20px;text-align:center}
+.badge{background:#fff7ed;color:#ea580c;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:42px;line-height:1.2;margin:18px 0 10px}
+.hero h1 span{color:#f97316}
+.hero p{color:#666;max-width:520px;margin:0 auto 22px;line-height:1.7}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.section{padding:30px 20px;max-width:900px;margin:auto}
+.section h2{text-align:center;margin-bottom:6px;font-size:26px}
+.section > p{text-align:center;color:#666;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid #eee;border-radius:16px;padding:18px}
+.card h3{margin-bottom:6px}
+.card p{color:#666;font-size:14px;line-height:1.6}
+.form{background:#fff7ed;border-radius:20px;padding:20px}
+.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:12px;font-size:15px}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
+@media(max-width:600px){.cards{grid-template-columns:1fr}nav{display:none}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">نبض <span>Nabd</span></div>
+<nav><a href="#services">خدماتنا</a><a href="#booking">احجز الآن</a><a href="#about">من نحن</a></nav>
+<button class="btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">احجز الآن</button>
+</header>
+
+<div class="hero">
+<div class="badge">✦ منصة الرعاية الصحية الأولى</div>
+<h1>صحتك تبدأ<br><span>من هنا.</span></h1>
+<p>احجز موعدك مع أفضل الأطباء والمختصين بسهولة، وابدأ رحلتك نحو حياة أكثر صحة وحيوية.</p>
+<div class="hero-btns">
+<button class="btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">ابدأ الآن ←</button>
+<button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">اكتشف خدماتنا</button>
+</div>
+</div>
+
+<div class="section" id="services">
+<h2>خدماتنا</h2>
+<p>نقدم لك مجموعة متكاملة من الخدمات الصحية</p>
+<div class="cards">
+<div class="card"><h3>🩺 حجز الأطباء</h3><p>احجز مع أفضل الأطباء في جميع التخصصات بسهولة وسرعة.</p></div>
+<div class="card"><h3>💬 استشارة فورية</h3><p>تواصل مع طبيب الآن واحصل على استشارة سريعة.</p></div>
+<div class="card"><h3>🧪 التحاليل الطبية</h3><p>احجز تحاليلك واعرف نتائجك أونلاين.</p></div>
+<div class="card"><h3>💊 الصيدلية</h3><p>اطلب أدويتك وتوصلك لحدي باب البيت.</p></div>
+</div>
+</div>
+
+<div class="section" id="booking">
+<h2>احجز موعدك</h2>
+<p>املأ النموذج وسيتم التواصل معك للتأكيد</p>
+<div class="form">
+<input type="text" id="name" placeholder="الاسم الكامل">
+<input type="tel" id="phone" placeholder="رقم الجوال">
+<select id="service"><option>حجز طبيب</option><option>استشارة فورية</option><option>تحاليل طبية</option><option>صيدلية</option></select>
+<textarea id="msg" rows="3" placeholder="اكتب مشكلتك أو ملاحظاتك..."></textarea>
+<button class="btn" style="width:100%" onclick="bookNow()">تأكيد الحجز</button>
+<p id="done" style="text-align:center;color:green;font-weight:700;margin-top:10px"></p>
+</div>
+</div>
+
+<div class="section" id="about">
+<h2>من نحن</h2>
+<p>نبض هي منصتك الصحية الأولى، هدفنا نسهل عليك الوصول للرعاية الصحية بسرعة وأمان.</p>
+</div>
+
+<footer>© 2026 نبض - جميع الحقوق محفوظة</footer>
+
+<script>
+function bookNow(){
+  var n=document.getElementById('name').value;
+  if(!n){alert('اكتب اسمك أولاً');return;}
+  document.getElementById('done').innerText='تم استلام طلبك يا '+n+'، حنتواصل معاك قريباً ❤️';
+  var msg='مرحبا نبض، أنا '+n+' عايز أحجز: '+document.getElementById('service').value;
+  window.open('https://wa.me/249000000000?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
